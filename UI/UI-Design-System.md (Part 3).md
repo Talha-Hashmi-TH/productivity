@@ -699,4 +699,4 @@ The component library is complete when:
 * Components expose standardized variants, sizes, and states.
 * Keyboard navigation and accessibility are built into every component.
 * Visual consistency is maintained across all modules.
-* Components are optimized for Electron desktop performance and support the application's glassmorphism design language.
+* Components are optimized for Flutter desktop performance and support the application's glassmorphism design language.

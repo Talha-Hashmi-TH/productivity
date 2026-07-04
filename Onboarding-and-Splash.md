@@ -18,7 +18,7 @@ The onboarding process should:
 * Explain the main features
 * Allow personalization
 * Configure default settings
-* Initialize Local Storage
+* Initialize Flutter local persistence
 * Prepare the Dashboard
 
 ---
@@ -127,7 +127,7 @@ Approximately 2 seconds
 During splash screen initialize:
 
 * Theme
-* Local Storage
+* Flutter local persistence
 * Application Settings
 * Search Index
 * User Preferences
@@ -326,7 +326,7 @@ Include a checkbox acknowledging the information.
 
 ---
 
-# Local Storage Initialization
+# Flutter local persistence Initialization
 
 On completion of onboarding:
 
@@ -436,7 +436,7 @@ All interactive elements must have accessible labels.
 
 # Error Handling
 
-If Local Storage initialization fails:
+If Flutter local persistence initialization fails:
 
 * Show a clear error message
 * Retry automatically once
@@ -470,5 +470,5 @@ The onboarding experience is successful if the user:
 * Personalizes the interface
 * Selects preferred defaults
 * Completes setup in under two minutes
-* Enters the Dashboard with all required Local Storage initialized
+* Enters the Dashboard with all required Flutter local persistence initialized
 * Can revisit onboarding preferences later through Settings

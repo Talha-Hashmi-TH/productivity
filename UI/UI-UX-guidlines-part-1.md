@@ -4,7 +4,7 @@
 
 ## Overview
 
-ProductivityHub should feel like a premium desktop application rather than a website packaged inside Electron.
+ProductivityHub should feel like a premium desktop application rather than a mobile layout stretched onto desktop.
 
 The interface should combine the elegance of macOS applications with the familiarity of modern productivity software such as Notion, Microsoft Loop, Craft, Arc Browser, and Things 3, while remaining unique.
 
@@ -395,7 +395,7 @@ Extra Bold
 
 Library:
 
-Lucide React
+Lucide Flutter
 
 Sizes:
 

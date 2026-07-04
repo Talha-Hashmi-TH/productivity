@@ -243,7 +243,7 @@ Statistics update in real time.
 
 Displays:
 
-* Local Storage usage
+* Flutter local persistence usage
 * Number of tasks
 * Number of notes
 * Bookmarks
@@ -291,7 +291,7 @@ Users may:
 * Hide widgets
 * Restore default layout
 
-Changes persist in Local Storage.
+Changes persist in Flutter local persistence.
 
 ---
 
@@ -441,7 +441,7 @@ Drag-and-drop animation:
 
 ---
 
-# Local Storage Schema
+# Flutter local persistence Schema
 
 ```json
 {

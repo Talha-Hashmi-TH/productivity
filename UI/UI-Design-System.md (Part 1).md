@@ -376,7 +376,7 @@ Shadows should remain soft and never appear harsh.
 
 Use:
 
-Lucide Icons
+Flutter icon package
 
 All icons should use:
 

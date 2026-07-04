@@ -331,7 +331,7 @@ Display:
 * Explanation
 * Recovery action
 
-Never expose raw error messages from Electron or the underlying runtime.
+Never expose raw error messages from Flutter desktop or the underlying runtime.
 
 ---
 

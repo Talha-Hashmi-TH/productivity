@@ -25,7 +25,7 @@ The theme engine must support:
 * Font Scaling
 * Persistent theme storage
 
-All preferences must be stored in Local Storage.
+All preferences must be stored in Flutter local persistence.
 
 ---
 
@@ -577,9 +577,9 @@ Used for:
 
 ---
 
-# CSS Design Tokens
+# Flutter Design Tokens
 
-The application should expose all visual properties as CSS variables.
+The application should expose all visual properties as centralized Flutter design tokens through ThemeData, ThemeExtension, and shared constants.
 
 Examples:
 
@@ -614,18 +614,32 @@ Exceptions:
 
 ---
 
-# Window Styling (Electron)
+# Window Styling (Flutter Desktop Windows)
 
-The application should use a custom frameless window with native-feeling controls.
+The application should be a Flutter desktop Windows app with a custom frameless window and a Flutter-rendered title bar. Do not implement the shell with a web-based desktop wrapper.
 
 Requirements:
 
-* Custom draggable title bar
-* Native minimize, maximize, and close buttons
-* Rounded window corners (where supported)
-* Acrylic or blur background if supported by the operating system
-* Remember last window size and position
-* Restore maximized state on launch
+* Hide the default Windows title bar/frame through a Flutter desktop window-management package.
+* Build a reusable custom title bar widget in Flutter.
+* Provide a clearly defined draggable region that does not conflict with buttons, tabs, search, or text fields.
+* Implement Windows-native minimize, maximize/restore, and close actions.
+* Support double-click on the draggable title area to maximize or restore the window.
+* Show hover, pressed, focused, inactive-window, and disabled states for title-bar controls.
+* Keep the close button visually distinct and consistent with Windows expectations.
+* Blend the title bar with the glassmorphism design using app design tokens, mica/acrylic/blur where supported, and a safe fallback solid surface.
+* Respect light, dark, and system themes.
+* Preserve accessibility labels, keyboard focus, and high-contrast readability for every title-bar control.
+* Rounded window corners should be enabled where supported by Windows.
+* Remember last window size and position.
+* Restore maximized state on launch.
+
+Agent implementation guidance:
+
+* Create a dedicated window manager service that owns window initialization, drag behavior, native button actions, window-bound persistence, and platform-specific effects.
+* Create the title bar as a shared Flutter widget used by the main app shell, not as feature-specific UI.
+* Keep title-bar layout values such as height, spacing, icon size, and colors in design tokens.
+* Test title-bar behavior on Windows desktop, including drag, double-click maximize, Snap Layout compatibility where possible, and correct button hit targets.
 
 ---
 

@@ -361,7 +361,7 @@ Print Preview required.
 
 ---
 
-# Local Storage Schema
+# Flutter local persistence Schema
 
 Storage Key:
 
@@ -419,6 +419,6 @@ The Notes module is complete when:
 * Auto-save prevents data loss.
 * Search, import, export, and printing operate reliably.
 * Version history records edits.
-* Local Storage persists all note data.
+* Flutter local persistence persists all note data.
 * Keyboard shortcuts improve productivity.
 * Accessibility and performance requirements are satisfied.

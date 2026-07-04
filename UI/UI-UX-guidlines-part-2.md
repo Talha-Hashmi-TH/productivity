@@ -524,7 +524,7 @@ Sidebar behavior:
 
 * Expanded by default
 * Collapsible
-* Remembers last state via Local Storage
+* Remembers last state via Flutter local persistence
 
 ---
 

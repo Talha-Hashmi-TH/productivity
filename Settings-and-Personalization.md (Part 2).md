@@ -132,7 +132,7 @@ Formats:
 
 Display:
 
-* Total Local Storage Usage
+* Total Flutter local persistence Usage
 * Tasks Size
 * Notes Size
 * Browser Data Size
@@ -201,9 +201,9 @@ Display:
 * Application Name
 * Version
 * Build Number
-* Electron Version
-* React Version
-* Vite Version
+* Flutter desktop Version
+* Flutter Version
+* Flutter SDK Version
 * License Information
 
 Buttons:
@@ -214,7 +214,7 @@ Buttons:
 
 ---
 
-# Local Storage Schema
+# Flutter local persistence Schema
 
 Storage Key:
 
@@ -305,4 +305,4 @@ The Settings & Personalization module is complete when:
 * Storage management accurately reports local data usage.
 * Privacy and reset options require confirmation and work safely.
 * Accessibility requirements are met.
-* All settings are persisted using Local Storage and remain compatible with future schema migrations.
+* All settings are persisted using Flutter local persistence and remain compatible with future schema migrations.
