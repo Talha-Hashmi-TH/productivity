@@ -1,12 +1,12 @@
 # 03-Local-Storage-Design.md
 
-# Local Storage Architecture
+# Flutter local persistence Architecture
 
 ## Overview
 
 Productivity Hub is designed as a fully offline-first application.
 
-All user data is stored locally on the user's device using browser Local Storage accessed through Electron.
+All user data is stored locally on the user's device using Flutter local persistence APIs.
 
 No external database, backend, cloud storage, or account system is required for Version 1.
 
@@ -448,7 +448,7 @@ Stores:
 
 ---
 
-# Local Storage Service Layer
+# Flutter local persistence Service Layer
 
 Create centralized helper functions.
 
@@ -613,7 +613,7 @@ If corruption is detected:
 3. Notify user
 4. Restore backup
 
-Application must never crash because of corrupted Local Storage.
+Application must never crash because of corrupted Flutter local persistence.
 
 ---
 
@@ -687,7 +687,7 @@ No authentication information is stored.
 
 ---
 
-# Local Storage Checklist
+# Flutter local persistence Checklist
 
 The storage system must support:
 

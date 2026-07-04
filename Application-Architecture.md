@@ -12,55 +12,49 @@ The application must remain responsive even as additional modules are introduced
 
 # Technology Stack
 
-## Frontend
+## App Framework
 
-* React 19
-* Vite
-* TypeScript
+* Flutter desktop for Windows
+* Dart
+* Material 3 foundations with custom desktop widgets
 
 ---
 
-## Desktop
+## Desktop Windowing
 
-* Electron
-* Electron Builder
+* Flutter Windows desktop embedding
+* `window_manager` or equivalent package for frameless windows, sizing, drag regions, and native window controls
+* `bitsdojo_window` may be used if it better fits the custom title bar implementation
 
 ---
 
 ## Styling
 
-* TailwindCSS
-* CSS Variables
-* Framer Motion
+* Flutter ThemeData and custom design tokens
+* Reusable widgets for glassmorphism, spacing, typography, and surfaces
+* Flutter implicit and explicit animations
 
 ---
 
 ## Icons
 
-* Lucide React
+* Lucide Flutter or another consistent Flutter icon package
 
 ---
 
 ## State Management
 
-React Context + Reducers
-
-Future migration should be possible to:
-
-* Zustand
-* Redux Toolkit
-
-without major refactoring.
+Use a Flutter-native state approach. The initial implementation may use Provider, Riverpod, or ChangeNotifier as long as feature modules remain isolated and migration remains straightforward.
 
 ---
 
 ## Storage
 
-Local Storage
+Flutter local persistence only. Use desktop-safe local storage such as shared_preferences, Hive, Isar, SQLite, or JSON files in the app data directory depending on feature needs.
 
 No backend.
 
-No database.
+No database server.
 
 No cloud synchronization.
 
@@ -69,95 +63,95 @@ No cloud synchronization.
 # High-Level Architecture
 
 ```text
-Electron
+Flutter Windows Desktop App
 │
-├── Main Process
-│
-├── Preload
-│
-└── Renderer (React)
-      │
-      ├── UI Components
-      ├── Pages
-      ├── Feature Modules
-      ├── Services
-      ├── Hooks
-      ├── Utilities
-      └── Local Storage
+├── main.dart
+├── App bootstrap
+├── Window manager service
+├── Routing / Navigation
+├── Feature modules
+├── Shared UI widgets
+├── Local persistence services
+└── Native platform integrations
 ```
 
 ---
 
-# Electron Architecture
+# Flutter Desktop Architecture
 
-## Main Process
-
-Responsibilities
-
-* Create application window
-* Window controls
-* IPC
-* File dialogs
-* Browser integration
-* Native menus
-* Notifications
-* App lifecycle
-* Auto updates (future)
-
-Renderer must never access Node APIs directly.
-
----
-
-## Preload Process
-
-Acts as the secure bridge between Renderer and Main Process.
-
-Expose only approved APIs.
-
-Example:
-
-* Open File
-* Save File
-* Window Controls
-* Notifications
-* Browser APIs
-
-No unrestricted Node access.
-
----
-
-## Renderer Process
-
-Contains the complete user interface.
+## App Bootstrap
 
 Responsibilities:
 
-* Pages
-* Components
+* Initialize Flutter bindings
+* Initialize local persistence
+* Configure the frameless Windows desktop window
+* Restore last window size, position, and maximized state
+* Register services and state providers
+* Start the application shell
+
+---
+
+## Window Manager Service
+
+Responsibilities:
+
+* Create and configure the Windows desktop window
+* Hide the default OS title bar to enable a custom title bar
+* Expose minimize, maximize/restore, close, and drag actions
+* Persist and restore window bounds
+* Handle Windows-specific styling such as rounded corners, acrylic, mica, or blur where supported
+
+The agent should implement these behaviors through Flutter desktop packages and Windows platform APIs only when necessary. Do not introduce a web-based desktop shell, Node runtime dependencies or preload scripts.
+
+---
+
+## Presentation Layer
+
+Contains the complete Flutter user interface.
+
+Responsibilities:
+
+* Screens
+* Widgets
 * Routing
-* Local Storage
 * Themes
 * User interactions
-* State management
+* Custom title bar
+* State management bindings
+
+---
+
+## Persistence Layer
+
+Responsibilities:
+
+* Read and write all local user data
+* Version stored schemas
+* Migrate older local data safely
+* Recover gracefully from corrupted local files or values
 
 ---
 
 # Folder Structure
 
 ```text
-src/
+lib/
 │
-├── assets/
+├── main.dart
+├── app.dart
+├── core/
+│   ├── window/
+│   ├── storage/
+│   ├── routing/
+│   ├── theme/
+│   └── utils/
 │
-├── components/
-│   ├── buttons/
-│   ├── cards/
-│   ├── dialogs/
+├── shared/
+│   ├── widgets/
 │   ├── layout/
-│   ├── navigation/
-│   ├── forms/
-│   ├── editor/
-│   └── common/
+│   ├── icons/
+│   └── animations/
 │
 ├── features/
 │   ├── dashboard/
@@ -168,25 +162,7 @@ src/
 │   ├── qr/
 │   └── settings/
 │
-├── hooks/
-│
-├── layouts/
-│
-├── pages/
-│
-├── providers/
-│
-├── services/
-│
-├── storage/
-│
-├── themes/
-│
-├── types/
-│
-├── utils/
-│
-└── App.tsx
+└── l10n/
 ```
 
 ---
@@ -200,14 +176,13 @@ Example:
 ```text
 tasks/
 │
-├── components/
-├── hooks/
-├── pages/
-├── services/
-├── storage/
-├── types/
-├── utils/
-└── index.ts
+├── data/
+├── domain/
+├── presentation/
+│   ├── screens/
+│   └── widgets/
+├── state/
+└── tasks_feature.dart
 ```
 
 Every module should be self-contained.
@@ -236,7 +211,7 @@ App
 
 # Routing
 
-Use React Router.
+Use Flutter Router.
 
 Main routes:
 
@@ -392,9 +367,9 @@ Requirements:
 
 ---
 
-# IPC Communication
+# Native Platform Integration
 
-Renderer communicates with Electron Main Process using secure IPC channels.
+Flutter should access desktop capabilities through well-scoped services and plugins.
 
 Allowed operations include:
 
@@ -404,25 +379,26 @@ Allowed operations include:
 * Notifications
 * Browser events
 
-All IPC channels must be validated.
+Each platform integration must validate inputs, handle failures gracefully, and expose a small Dart API to feature modules.
 
 ---
 
 # Security Model
 
-Disable:
+Disable or avoid:
 
-* Remote module
-* Node integration in renderer
-* Unrestricted IPC
 * Arbitrary code execution
+* Unvalidated platform-channel calls
+* Loading untrusted local files into privileged views
+* Broad filesystem access when a narrower picker or app-data path is sufficient
 
 Enable:
 
-* Context isolation
-* Sandboxed renderer
-* Content Security Policy
 * Input validation
+* Safe defaults
+* Least-privilege platform integrations
+* Secure WebView configuration for the Personal Browser module
+* User-friendly error handling
 
 Security takes priority over convenience.
 
@@ -448,16 +424,16 @@ Production mode:
 * Initial render under 2 seconds
 * Route changes under 150ms
 * Theme switching under 100ms
-* Local Storage operations under 50ms
+* Flutter local persistence operations under 50ms
 * Lazy-load heavy modules where practical
 
 ---
 
 # Coding Standards
 
-* Strict TypeScript
-* Functional React components
-* Custom hooks for reusable logic
+* Strict Dart
+* Functional Flutter components
+* Custom controllers, services, and helpers for reusable logic
 * No duplicated business logic
 * Small reusable functions
 * Consistent file naming
@@ -472,7 +448,7 @@ Recommended testing levels:
 * Unit tests for utilities
 * Component tests for reusable UI
 * Integration tests for feature workflows
-* Manual testing for Electron-specific functionality
+* Manual testing for Flutter desktop-specific functionality
 
 ---
 

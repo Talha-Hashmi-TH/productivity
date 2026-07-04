@@ -4,7 +4,7 @@
 
 ## Overview
 
-The Personal Browser is a fully integrated web browser built into Productivity Hub using Electron's native browser capabilities. It allows users to browse the web without leaving the application, making research, learning, and productivity more efficient.
+The Personal Browser is a fully integrated web browser built into Productivity Hub using Flutter desktop's native browser capabilities. It allows users to browse the web without leaving the application, making research, learning, and productivity more efficient.
 
 The browser should feel modern, fast, secure, and similar to contemporary desktop browsers while remaining lightweight.
 

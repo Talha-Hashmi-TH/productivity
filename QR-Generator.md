@@ -367,7 +367,7 @@ Provide a print preview before printing.
 
 ---
 
-# Local Storage Schema
+# Flutter local persistence Schema
 
 Storage Key:
 

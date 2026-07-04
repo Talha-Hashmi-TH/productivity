@@ -342,7 +342,7 @@ Users may export:
 
 ---
 
-# Local Storage Schema
+# Flutter local persistence Schema
 
 Storage Key:
 
@@ -387,7 +387,7 @@ No explicit save button is required after changes.
 
 The module must gracefully handle:
 
-* Corrupted Local Storage
+* Corrupted Flutter local persistence
 * Missing task IDs
 * Invalid dates
 * Duplicate IDs
@@ -438,7 +438,7 @@ The Daily Task Manager is complete when:
 * Search and filters return accurate results instantly.
 * Desktop reminders work reliably.
 * Import and export support the defined formats.
-* All data persists in Local Storage.
+* All data persists in Flutter local persistence.
 * Keyboard shortcuts work consistently.
 * Accessibility requirements are satisfied.
 * Performance targets are met on supported desktop platforms.

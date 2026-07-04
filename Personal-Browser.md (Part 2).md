@@ -4,7 +4,7 @@
 
 ## Overview
 
-The Personal Browser is designed for convenience and productivity rather than replacing a dedicated web browser. It should provide sensible privacy controls while maintaining a secure Electron architecture.
+The Personal Browser is designed for convenience and productivity rather than replacing a dedicated web browser. It should provide sensible privacy controls while maintaining a secure Flutter desktop architecture.
 
 ---
 
@@ -121,7 +121,7 @@ Each error page should include:
 * Retry button
 * Open Homepage button
 
-Never expose raw Electron or Chromium error messages.
+Never expose raw Flutter desktop or Chromium error messages.
 
 ---
 
@@ -154,7 +154,7 @@ Advanced
 
 ---
 
-# Local Storage Schema
+# Flutter local persistence Schema
 
 Storage Key:
 
@@ -271,5 +271,5 @@ The Personal Browser is complete when:
 * Session restore behaves according to user preferences.
 * Keyboard shortcuts are implemented.
 * Error pages provide clear recovery actions.
-* Security best practices for Electron are followed.
+* Security best practices for Flutter desktop are followed.
 * Performance and accessibility targets are achieved.

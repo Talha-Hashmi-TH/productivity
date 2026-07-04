@@ -4,23 +4,21 @@
 
 **Version:** 1.0
 
-**Application Type:** Cross-platform Desktop Application
+**Application Type:** Flutter Desktop Windows Application
 
-**Framework:** Vite + Electron
+**Framework:** Flutter desktop (Windows)
 
-**Language:** TypeScript
+**Language:** Dart
 
-**Frontend:** React + Vite
+**Frontend:** Flutter
 
-**Desktop Framework:** Electron
+**Desktop Framework:** Flutter desktop
 
-**Storage:** Local Storage Only (No Database)
+**Storage:** Flutter local persistence only (No Database)
 
-**Target Platforms**
+**Target Platform**
 
 * Windows
-* macOS
-* Linux
 
 ---
 
@@ -89,7 +87,7 @@ Target:
 
 ## Beautiful Design
 
-The application should resemble a premium macOS application while remaining native on Windows and Linux.
+The application should resemble a premium desktop application while remaining native-feeling on Windows.
 
 Design language:
 
@@ -130,30 +128,51 @@ No cloud uploads.
 
 ## Frontend
 
-* React
-* Vite
-* TypeScript
+* Flutter
+* Flutter SDK and tooling
+* Dart
 
 ---
 
 ## Desktop
 
-Electron
+* Flutter desktop for Windows
+* Custom frameless app window
+* Custom Flutter-rendered app title bar
+
+---
+
+## Custom App Title Bar
+
+The app must not use a web-based desktop shell or the default operating-system title bar. The agent should create a Flutter desktop Windows window with the native frame hidden and render a custom title bar inside Flutter.
+
+The custom title bar should include:
+
+* App logo and app name
+* Current page title or breadcrumb
+* Optional global search entry point
+* Theme/settings shortcuts where appropriate
+* Windows-native minimize, maximize/restore, and close controls
+* A draggable region that lets the user move the window
+* Double-click maximize/restore behavior
+* Visual states for hover, pressed, focused, active, and inactive windows
+
+The agent should customize the title bar through reusable Flutter widgets and a window manager service. Use Flutter desktop packages such as `window_manager` or `bitsdojo_window` to hide the native frame, define drag regions, wire button actions, persist window bounds, and apply Windows-specific effects such as mica, acrylic, blur, rounded corners, or shadows when supported.
 
 ---
 
 ## Styling
 
-* Tailwind CSS
+* Flutter theming and custom widgets
 * Apple-inspired UI components
-* CSS Variables
-* Framer Motion
+* Flutter design tokens
+* Flutter animations
 
 ---
 
 ## Icons
 
-* Lucide Icons
+* Flutter icon package
 
 ---
 
@@ -182,7 +201,7 @@ Users can choose either mode.
 
 ## Browser Engine
 
-Electron BrowserView/WebContents.
+Flutter WebView for Windows (for the Personal Browser module).
 
 ---
 
@@ -201,7 +220,7 @@ QR generation library supporting:
 
 ## Storage
 
-Window Local Storage.
+Flutter local persistence.
 
 No database.
 
@@ -578,11 +597,11 @@ Included in Version 1:
 * Command Palette
 * Theme System
 * Settings
-* Local Storage Persistence
+* Flutter local persistence Persistence
 * Keyboard Shortcuts
 * Animations
 * Accessibility Support
-* Cross-platform Electron Packaging
+* Flutter Windows desktop packaging
 
 ---
 

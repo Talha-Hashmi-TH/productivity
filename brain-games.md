@@ -161,7 +161,7 @@ Difficulty increases by:
 
 Statistics:
 
-* Reaction Time
+* Flutterion Time
 * Accuracy
 * Highest Score
 
@@ -209,7 +209,7 @@ Statistics:
 
 ---
 
-# 9. Reaction Timer
+# 9. Flutterion Timer
 
 The application displays a visual cue.
 
@@ -217,8 +217,8 @@ The player clicks as quickly as possible.
 
 Statistics:
 
-* Fastest Reaction
-* Average Reaction
+* Fastest Flutterion
+* Average Flutterion
 * Number of Attempts
 
 ---
@@ -398,7 +398,7 @@ All preferences persist locally.
 
 ---
 
-# Local Storage Schema
+# Flutter local persistence Schema
 
 Storage Key:
 
